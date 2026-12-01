@@ -82,6 +82,17 @@ async function excluirUsuario(id) {
     }
 }
 
+async function reativarUsuario(id) {
+    let customMessages = JSON.parse(JSON.stringify(configMessages))
+
+    try {
+        return await usuarioTransactions.reativarUsuarioTransaction(id)
+    } catch (error) {
+        console.log(error)
+        return customMessages.ERROR_INTERNAL_SERVER_CONTROLLER
+    }
+}
+
 //IMPLEMENTAR EM AUTENTICARLOGIN
 async function buscarUsuarioPorEmail(email) {
     let customMessages = JSON.parse(JSON.stringify(configMessages))
@@ -101,5 +112,6 @@ module.exports = {
     buscarUsuario,
     buscarDadosUsuario,
     buscarUsuarioPorEmail,
-    excluirUsuario
+    excluirUsuario,
+    reativarUsuario
 }

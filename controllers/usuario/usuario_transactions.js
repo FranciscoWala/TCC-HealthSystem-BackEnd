@@ -250,6 +250,33 @@ async function desativarUsuarioTransaction(idUsuario) {
     }
 }
 
+async function reativarUsuarioTransaction(idUsuario) {
+    let customMessages = JSON.parse(JSON.stringify(configMessages))
+
+    try {
+        return await knex.transaction(async (trx) => {
+            const usuarioResult = await usuarioService.reativarUsuarioService(idUsuario, trx)
+            if (!usuarioResult.status) {
+                throw usuarioResult
+            }
+
+            const roleResult = await usuarioRoleService.reativarUsuarioRoleService(idUsuario, trx)
+            if (!roleResult.status) {
+                throw roleResult
+            }
+
+            return customMessages.SUCCESS_UPDATE_ITEM
+        })
+    } catch (error) {
+        if (error && error.status_code) {
+            return error
+        }
+        console.log('ERROR TRANSACTION reativarUsuarioTransaction:', error)
+        return customMessages.ERROR_INTERNAL_SERVER_CONTROLLER
+    }
+}
+
+
 async function desativarRoleUsuario(idUsuario, transaction) {
     let desativarUsuarioRole = await usuarioRoleService.desativarUsuarioRoleService(idUsuario, transaction)
 
@@ -770,5 +797,6 @@ async function atribuirRoleAoUsuario(transaction, idUsuario, roleUsuario) {
 module.exports = {
     cadastrarUsuarioTransaction,
     atualizarUsuarioTransaction,
-    desativarUsuarioTransaction
+    desativarUsuarioTransaction,
+    reativarUsuarioTransaction
 }

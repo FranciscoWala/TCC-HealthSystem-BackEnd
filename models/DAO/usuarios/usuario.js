@@ -242,6 +242,21 @@ const desactivateUsuario = async function (id, transaction = null) {
     }
 }
 
+async function reactivateUsuario(idUsuario, transaction = null) {
+    try {
+        const db = transaction || knex
+        const result = await db('tbl_usuarios')
+            .where({ id: idUsuario })
+            .update({ ativo: 1 }) 
+
+        return result > 0
+    } catch (error) {
+        console.log('ERROR DAO reactivateUsuario:', error)
+        return false
+    }
+}
+
+
 const verificarEmailUsuario = async function (id, transaction = null) {
     try {
         let connection = transaction || knexConection
@@ -311,5 +326,6 @@ module.exports = {
     buscarRolesAtivasDoUsuario,
     desactivateUsuario,
     verificarEmailUsuario,
-    updateSenhaUsuario
+    updateSenhaUsuario,
+    reactivateUsuario
 }

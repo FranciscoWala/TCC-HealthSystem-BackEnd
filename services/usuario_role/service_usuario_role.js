@@ -146,11 +146,28 @@ const desativarUsuarioRoleService = async function (idUsuario, transaction = nul
         return customMessages.ERROR_INTERNAL_SERVER_SERVICE
     }
 }
+
+const reativarUsuarioRoleService = async function (idUsuario, transaction = null) {
+    let customMessages = JSON.parse(JSON.stringify(configMessages))
+    try {
+        let result = await usuarioRoleDAO.reactivateUsuarioRole(idUsuario, transaction)
+
+        if (result)
+            return customMessages.SUCCESS_UPDATE_ITEM
+        else
+            return customMessages.ERROR_INTERNAL_SERVER_MODEL
+    } catch (error) {
+        console.log("ERROR SERVICE USUARIO_ROLE (reativar): " + error)
+        return customMessages.ERROR_INTERNAL_SERVER_SERVICE
+    }
+}
+
 module.exports = {
     inserirUsuarioRoleService,
     atualizarUsuarioRoleService,
     listarUsuarioRoleService,
     buscarUsuarioRoleService,
     excluirUsuarioRoleService,
-    desativarUsuarioRoleService
+    desativarUsuarioRoleService,
+    reativarUsuarioRoleService
 }

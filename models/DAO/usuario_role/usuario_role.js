@@ -168,11 +168,37 @@ async function desactivateUsuarioRole(idUsuario, transaction = null) {
     }
 }
 
+async function reactivateUsuarioRole(idUsuario, transaction = null) {
+    try {
+        const db = transaction || knex
+
+        const ultimaRole = await db('tbl_usuario_role')
+            .where({ id_usuario: idUsuario })
+            .orderBy('id', 'desc')
+            .first()
+
+        if (!ultimaRole) return false
+
+        const result = await db('tbl_usuario_role')
+            .where({ id: ultimaRole.id })
+            .update({
+                ativo: 1,
+                data_desativacao: null // remova se essa coluna não existir
+            })
+
+        return result > 0
+    } catch (error) {
+        console.log('ERROR DAO reactivateUsuarioRole:', error)
+        return false
+    }
+}
+
 module.exports = {
     insertUsuarioRole,
     updateUsuarioRole,
     selectUsuarioRole,
     selectUsuarioRoleByID,
     deleteUsuarioRoleByID,
-    desactivateUsuarioRole
+    desactivateUsuarioRole,
+    reactivateUsuarioRole
 }
