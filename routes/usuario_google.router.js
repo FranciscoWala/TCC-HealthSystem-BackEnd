@@ -38,4 +38,15 @@ router.post('/cadastro', bodyParserJSON, async function (request, response) {
     response.json(result)
 })
 
+//                          ENDPOINT REATIVAR CONTA GOOGLE
+router.post('/reativar', bodyParserJSON, async function (request, response) {
+    let token = request.body.token
+    let contentType = request.headers['content-type']
+
+    let result = await controllerLoginGoogle.reativarContaGoogle(token, contentType)
+
+    response.status(result.status_code)
+    response.json(result)
+})
+
 module.exports = router

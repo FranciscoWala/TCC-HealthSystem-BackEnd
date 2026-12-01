@@ -314,6 +314,26 @@ const atualizarSenhaUsuarioService = async function (id, senha, transaction = nu
     }
 }
 
+async function reativarUsuarioService(idUsuario, transaction = null) {
+    let customMessages = JSON.parse(JSON.stringify(configMessages))
+    try {
+        let buscaUsuario = await buscarUsuarioService(idUsuario, transaction)
+        if (!buscaUsuario.status)
+            return buscaUsuario
+
+        let result = await usuarioDAO.reactivateUsuario(idUsuario, transaction)
+
+        if (result)
+            return customMessages.SUCCESS_UPDATE_ITEM
+        else
+            return customMessages.ERROR_INTERNAL_SERVER_MODEL
+
+    } catch (error) {
+        console.log("ERROR IN USUARIO SERVICE (reativar): " + error)
+        return customMessages.ERROR_INTERNAL_SERVER_SERVICE
+    }
+}
+
 module.exports = {
     inserirUsuarioGoogleService,
     inserirUsuarioService,
@@ -326,5 +346,6 @@ module.exports = {
     buscarRolesAtivasUsuarioService,
     desativarUsuarioService,
     verificarEmailUsuarioService,
-    atualizarSenhaUsuarioService
+    atualizarSenhaUsuarioService,
+    reativarUsuarioService
 }
