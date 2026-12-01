@@ -21,6 +21,7 @@ const limitarTentativasCadastro = require('../utils/limitar_tentativas/limitarTe
 
 //                          ENDPOINTS USUARIO
 router.post('/login', bodyParserJSON, autenticarLogin.autenticarLogin)
+router.post('/reativar', bodyParserJSON, autenticarLogin.reativarContaLogin)
 
 router.post('/', limitarTentativasCadastro, bodyParserJSON, async function (request, response) {
     let dados = request.body

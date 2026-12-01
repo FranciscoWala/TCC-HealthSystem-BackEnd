@@ -26,6 +26,7 @@ const bcrypt = require('bcrypt')
 
 // IMPORT DA CONFIGURAÇÃO GLOBAL DO KNEX
 const knexConection = require('../../models/global_knex/global_knex.js')
+const knexConnection = require('../../models/global_knex/global_knex.js')
 
 async function cadastrarUsuarioTransaction(dados, contentType) {
     let customMessages = JSON.parse(JSON.stringify(configMessages))
@@ -254,7 +255,7 @@ async function reativarUsuarioTransaction(idUsuario) {
     let customMessages = JSON.parse(JSON.stringify(configMessages))
 
     try {
-        return await knex.transaction(async (trx) => {
+        return await knexConnection.transaction(async (trx) => {
             const usuarioResult = await usuarioService.reativarUsuarioService(idUsuario, trx)
             if (!usuarioResult.status) {
                 throw usuarioResult

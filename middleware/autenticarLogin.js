@@ -48,6 +48,11 @@ async function autenticarLogin(request, response) {
                 message: "EMAIL OU SENHA INVÁLIDOS"
             })
 
+        if (!usuario[0].senha)
+            return response.status(401).json({
+                message: "CONTA CADASTRADA COM GOOGLE. FAÇA LOGIN COM O GOOGLE."
+            })
+
         let validarSenha = await bcrypt.compare(senha, usuario[0].senha)
 
         if (!validarSenha)
@@ -85,6 +90,11 @@ async function reativarContaLogin(request, response) {
         if (!usuario || usuario.length === 0)
             return response.status(401).json({
                 message: "EMAIL OU SENHA INVÁLIDOS"
+            })
+
+        if (!usuario[0].senha)
+            return response.status(401).json({
+                message: "CONTA CADASTRADA COM GOOGLE. FAÇA LOGIN COM O GOOGLE."
             })
 
         let validarSenha = await bcrypt.compare(senha, usuario[0].senha)

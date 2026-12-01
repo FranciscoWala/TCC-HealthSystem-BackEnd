@@ -9,6 +9,7 @@
 
 const { default: knex } = require('knex')
 const knexConection = require('../../global_knex/global_knex.js')
+const knexConnection = require('../../global_knex/global_knex.js')
 
 async function insertUsuarioRole(usuarioRole, transaction = null) {
     try {
@@ -170,20 +171,21 @@ async function desactivateUsuarioRole(idUsuario, transaction = null) {
 
 async function reactivateUsuarioRole(idUsuario, transaction = null) {
     try {
-        const db = transaction || knex
+        const connection = transaction || knexConnection
 
-        const ultimaRole = await db('tbl_usuario_role')
-            .where({ id_usuario: idUsuario })
+        const ultimaRole = await connection('tbl_usuarios_role')
+            .where({ id_usuarios: idUsuario })
             .orderBy('id', 'desc')
             .first()
 
-        if (!ultimaRole) return false
+        if (!ultimaRole) 
+            return false
 
-        const result = await db('tbl_usuario_role')
+        const result = await connection('tbl_usuarios_role')
             .where({ id: ultimaRole.id })
             .update({
                 ativo: 1,
-                data_desativacao: null // remova se essa coluna não existir
+                data_desativacao: null
             })
 
         return result > 0
