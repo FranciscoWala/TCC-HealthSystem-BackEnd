@@ -52,4 +52,19 @@ router.patch('/:id', verificarToken.verificarToken,
     }
 )
 
+router.patch('/:id/desativar', verificarToken.verificarToken, async function (request, response) {
+        let id = request.params.id
+
+        if (Number(request.user.id) != Number(id))
+            return response.status(403).json({
+                message: 'USUÁRIO NÃO AUTORIZADO'
+            })
+
+        let result = await usuarioController.excluirUsuario(id)
+
+        response.status(result.status_code)
+        response.json(result)
+    }
+)
+
 module.exports = router
