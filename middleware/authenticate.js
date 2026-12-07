@@ -10,12 +10,24 @@ const JWT = require('jsonwebtoken')
 const SECRET = process.env.JWT_SECRET
 const EXPIRES = process.env.JWT_EXPIRES
 
+if(!SECRET)
+    throw new Error("JWT_SECRET É OBRIGATÓRIO")
+
+if (Buffer.byteLength(SECRET, 'utf8') < 32)
+    throw new Error('JWT_SECRET DEVER TER PELO MENOS 32 BYTES')
+
+if(!EXPIRES)
+    throw new Error("JWT_EXPIRES É OBRIGATÓRIO")
+
 async function createJWT(payLoad) {
    
     const token = JWT.sign(
         payLoad,
         SECRET,
-        {expiresIn: EXPIRES}
+        {
+            expiresIn: EXPIRES,
+            algorithm: 'HS256'
+        }
     )
 
     return token
@@ -24,9 +36,13 @@ async function createJWT(payLoad) {
 async function validateToken(token) {
     try {
       
-        let clsToken = String(token).replace('Bearer ', '')
+        let clsToken = String(token).replace(/^Bearer\s+/i, '')
 
-        return JWT.verify(clsToken, SECRET)
+        return JWT.verify(
+            clsToken, 
+            SECRET,
+            {algorithms: ['HS256']}
+        )
 
     } catch (error) {
         console.log(error)
