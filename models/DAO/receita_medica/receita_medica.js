@@ -121,10 +121,10 @@ async function getReceitaMedicaByIDUsuarioAndIDMedicamento(idUsuario, idMedicame
     try {
         let sql = `
              select * from tbl_receita_medica
-                where id_usuario=${idUsuario} and id_medicamento=${idMedicamento}
+                where id_usuario=? and id_medicamento=?
         `
 
-        let result = await knexConection.raw(sql)
+        let result = await knexConection.raw(sql, [idUsuario, idMedicamento])
 
         if(result)
             return result[0]
